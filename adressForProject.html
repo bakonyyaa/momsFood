@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mom's Food - Visit Us</title>
+
+    <!-- Bootstrap 5 CSS -->
+
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Иконки -->
+
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Hero секция для адреса */
+        .address-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 150px 0 80px;
+            margin-top: 76px; /* Отступ под фиксированным навбаром */
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .address-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .address-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px 40px;
+            border-radius: 15px;
+            margin: 30px auto 0;
+            max-width: 800px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: #ffbe33;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Стили для Bootstrap компонентов */
+        .navbar-dark .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-dark .navbar-nav .nav-link:hover,
+        .navbar-dark .navbar-nav .nav-link.active {
+            color: #ffbe33;
+            background-color: rgba(255, 190, 51, 0.1);
+        }
+
+        /* Основной контент */
+        .address-content {
+            padding: 50px 0;
+        }
+
+        /* Информационная карточка */
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        body.dark .info-card {
+            background: #2d3748;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .info-card h2 {
+            color: #222831;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #ffbe33;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        body.dark .info-card h2 {
+            color: #f0f0f0;
+        }
+
+        .info-card h2 i {
+            color: #ffbe33;
+        }
+
+        /* Стили для деталей адреса */
+        .address-details {
+            margin: 20px 0;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+
+        body.dark .detail-item {
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .detail-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(255, 190, 51, 0.1), rgba(255, 165, 0, 0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .detail-icon i {
+            font-size: 1.5rem;
+            color: #ffbe33;
+        }
+
+        .detail-content h4 {
+            margin-bottom: 5px;
+            color: #222831;
+            font-size: 1.1rem;
+        }
+
+        body.dark .detail-content h4 {
+            color: #f0f0f0;
+        }
+
+        .detail-content p {
+            color: #666;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        body.dark .detail-content p {
+            color: #a0aec0;
+        }
+
+        /* Карта */
+        .map-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 20px 0;
+            height: 400px;
+            position: relative;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 40px;
+        }
+
+        body.dark .map-placeholder {
+            background: #4a5568;
+        }
+
+        .map-placeholder i {
+            font-size: 4rem;
+            color: #ffbe33;
+            margin-bottom: 20px;
+        }
+
+        .map-placeholder h3 {
+            color: #222831;
+            margin-bottom: 15px;
+        }
+
+        body.dark .map-placeholder h3 {
+            color: #f0f0f0;
+        }
+
+        .map-placeholder p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        body.dark .map-placeholder p {
+            color: #a0aec0;
+        }
+
+        .map-coordinates {
+            background: rgba(255, 190, 51, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: #ffbe33;
+            display: inline-block;
+        }
+
+        /* Расписание работы */
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .hours-table tr {
+            border-bottom: 1px solid #eee;
+        }
+
+        body.dark .hours-table tr {
+            border-bottom: 1px solid #4a5568;
+        }
+
+        .hours-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .hours-table td {
+            padding: 15px 0;
+            color: #666;
+        }
+
+        body.dark .hours-table td {
+            color: #a0aec0;
+        }
+
+        .hours-table td:first-child {
+            font-weight: 600;
+            color: #222831;
+        }
+
+        body.dark .hours-table td:first-child {
+            color: #f0f0f0;
+        }
+
+        /* Транспортные карточки */
+        .transport-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .transport-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        body.dark .transport-card {
+            background: #4a5568;
+        }
+
+        .transport-card:hover {
+            border-color: #ffbe33;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .transport-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ffbe33, #ffa500);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .transport-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .transport-card h4 {
+            margin-bottom: 10px;
+            color: #222831;
+        }
+
+        body.dark .transport-card h4 {
+            color: #f0f0f0;
+        }
+
+        .transport-card p {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        body.dark .transport-card p {
+            color: #a0aec0;
+        }
+
+        /* Контактная форма */
+        .contact-form {
+            margin-top: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #222831;
+        }
+
+        body.dark .form-group label {
+            color: #f0f0f0;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        body.dark .form-control {
+            background: #4a5568;
+            border-color: #4a5568;
+            color: #f0f0f0;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ffbe33;
+            box-shadow: 0 0 0 3px rgba(255, 190, 51, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Кастомные стили для Bootstrap кнопок */
+        .btn-warning {
+            background-color: #ffbe33;
+            border-color: #ffbe33;
+            color: #222831;
+            font-weight: 600;
+            padding: 12px 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-warning:hover {
+            background-color: #e6a500;
+            border-color: #e6a500;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 190, 51, 0.3);
+        }
+
+        /* Кнопка "Позвонить" */
+        .call-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 16px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(40, 167, 69, 0.3);
+            color: white;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Стили для темной темы */
+        body.dark .card {
+            background-color: #2d3748;
+            color: #e2e8f0;
+        }
+
+        body.dark .navbar {
+            background-color: #222831 !important;
+        }
+
+        body.dark .footer {
+            background-color: #222831;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .address-hero {
+                padding: 100px 0 60px;
+                margin-top: 66px;
+            }
+
+            .address-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+                margin: 20px 20px 0;
+            }
+
+            .info-card {
+                padding: 25px;
+            }
+
+            .transport-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .map-container {
+                height: 300px;
+            }
+        }
+
+/* 📱 MOBILE */
+@media (max-width: 768px) {
+    .burger {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #222831;
+        flex-direction: column;
+        display: none;
+        padding: 20px 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links li {
+        text-align: center;
+        margin: 10px 0;
+    }
+}
+
+        .footer {
+    background-color: #222831;
+    color: rgba(255,255,255,0.8);
+    padding: 40px 20px;
+    font-family: 'Open Sans', sans-serif;
+}
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+.footer-column {
+    flex: 1 1 250px;
+    margin: 10px;
+}
+.footer-column h3, .footer-column h4 {
+    color: #ffbe33;
+    margin-bottom: 15px;
+}
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-column ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+.footer-column ul li .icon {
+    margin-right: 10px;
+}
+.footer-bottom {
+    text-align: center;
+    margin-top: 30px;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+}
+/* Адаптивность */
+@media (max-width: 768px) {
+    .footer-container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-column {
+        margin: 15px 0;
+    }
+}
+    </style>
+</head>
+<body>
+
+<!-- Навигация с Bootstrap (как в главной) -->
+<nav class="custom-navbar">
+    <div class="nav-container">
+        <a class="brand" href="FrontProject1.html">
+            <i class="fas fa-utensils"></i>
+            Mom's <span>Food</span>
+        </a>
+
+        <button class="burger" id="burgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="FrontProject1.html">Home</a></li>
+            <li><a href="menuForProject.html">Menu</a></li>
+            <li><a href="commentsForProject.html">Reviews</a></li>
+            <li><a href="adressForProject.html" class="active">Visit Us</a></li>
+        </ul>
+
+        <div class="cart-icon" onclick="window.location.href='checkout.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartBadge">0</span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero секция -->
+<section class="address-hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center animate-fade-in">
+                <h1 class="display-4 fw-bold mb-4">Come Visit Us</h1>
+                <p class="lead mb-5">Experience authentic Kazakh hospitality in our cozy restaurant in the heart of Almaty</p>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-map-marker-alt stat-icon"></i>
+                        <div class="stat-label">Central Location</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-car stat-icon"></i>
+                        <div class="stat-label">Free Parking</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-star stat-icon"></i>
+                        <div class="stat-label">4.8/5 Rating</div>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock stat-icon"></i>
+                        <div class="stat-label">Open Daily</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="container py-5">
+    <div class="row g-4">
+        <!-- Левая колонка: Контактная информация -->
+        <div class="col-lg-6">
+            <div class="info-card animate-fade-in">
+                <h2><i class="fas fa-info-circle"></i> Contact Information</h2>
+
+                <div class="address-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Our Address</h4>
+                            <p>Prospect Abylai Khan 5, Almaty, Kazakhstan</p>
+                            <p style="color: #ffbe33; font-size: 0.9rem; margin-top: 5px;">
+                                <i class="fas fa-compass"></i> Coordinates: 43.238949° N, 76.889709° E
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Phone Number</h4>
+                            <p>+7 (777) 123-4567</p>
+                            <a href="tel:+77771234567" class="call-btn">
+                                <i class="fas fa-phone-alt"></i> Call Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Email Address</h4>
+                            <p>info@momsfood.kz</p>
+                            <p style="font-size: 0.9rem; color: #888;">For reservations and inquiries</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Карта -->
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Interactive Map Location</h3>
+                        <p>Prospect Abylai Khan 5, Almaty</p>
+                        <p>Near Republic Square</p>
+                        <div class="map-coordinates">
+                            <i class="fas fa-map-pin"></i> 43.238949° N, 76.889709° E
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Расписание работы -->
+            <div class="info-card animate-fade-in mt-4">
+                <h2><i class="fas fa-clock"></i> Opening Hours</h2>
+
+                <table class="hours-table">
+                    <tr>
+                        <td>Monday - Friday</td>
+                        <td>10:00 AM - 10:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Saturday</td>
+                        <td>9:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>9:00 AM - 11:00 PM</td>
+                    </tr>
+                    <tr style="border-top: 2px solid #ffbe33; margin-top: 15px;">
+                        <td style="color: #ffbe33; font-weight: 700;">Kitchen Last Order</td>
+                        <td style="color: #ffbe33;">30 minutes before closing</td>
+                    </tr>
+                </table>
+
+                <p style="margin-top: 20px; font-style: italic; color: #666;">
+                    <i class="fas fa-info-circle" style="color: #ffbe33;"></i>
+                    We accept reservations for groups of 6 or more. Walk-ins always welcome!
+                </p>
+            </div>
+        </div>
+
+        <!-- Правая колонка: Дополнительная информация -->
+        <div class="col-lg-6">
+            <!-- Транспорт -->
+            <div class="info-card animate-fade-in">
+                <h2><i class="fas fa-bus"></i> Getting Here</h2>
+
+                <div class="transport-cards">
+                    <div class="transport-card">
+                        <div class="transport-icon">
+                            <i class="fas fa-subway"></i>
+                        </div>
+                        <h4>Metro</h4>
+                        <p>Almaly Station (10-minute walk) or Republic Square Station (8-minute walk)</p>
+                    </div>
+
+                    <div class="transport-card">
+                        <div class="transport-icon">
+                            <i class="fas fa-bus"></i>
+                        </div>
+                        <h4>Bus</h4>
+                        <p>Lines 12, 45, 67 - Stop: "Abylai Khan Street" (3-minute walk)</p>
+                    </div>
+
+                    <div class="transport-card">
+                        <div class="transport-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h4>Parking</h4>
+                        <p>Free dedicated parking for customers (20 spots). Additional street parking available.</p>
+                    </div>
+
+                    <div class="transport-card">
+                        <div class="transport-icon">
+                            <i class="fas fa-taxi"></i>
+                        </div>
+                        <h4>Taxi</h4>
+                        <p>Available via Yandex.Taxi, Uber, or InDrive. Use address: "Abylai Khan 5"</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Особенности -->
+            <div class="info-card animate-fade-in mt-4">
+                <h2><i class="fas fa-star"></i> Amenities & Features</h2>
+
+                <div class="address-details">
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Free WiFi</h4>
+                            <p>High-speed internet available throughout the restaurant</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Family Friendly</h4>
+                            <p>Kids menu, high chairs, and family seating available</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-paw"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Pet Friendly</h4>
+                            <p>Outdoor seating area welcomes well-behaved pets</p>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="detail-content">
+                            <h4>Private Dining</h4>
+                            <p>Private room available for events and gatherings (up to 30 people)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Контактная форма -->
+            <div class="info-card animate-fade-in mt-4">
+                <h2><i class="fas fa-comment-dots"></i> Send Us a Message</h2>
+
+                <form class="contact-form" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" class="form-control" placeholder="What is this regarding?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message *</label>
+                        <textarea id="message" class="form-control" placeholder="Type your message here..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-warning w-100">
+                        <i class="fas fa-paper-plane me-2"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Футер (как в главной) -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Mom's Food</h3>
+            <p>Bringing authentic Kazakh home cooking to Almaty since 2010. Family recipes, warm hospitality.</p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul>
+                <li><span class="icon">📍</span> Prospect Abylai Khan 5, Almaty</li>
+                <li><span class="icon">📞</span> +7 (777) 123-4567</li>
+                <li><span class="icon">✉️</span> info@momsfood.kz</li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Opening Hours</h4>
+            <ul>
+                <li><strong>Mon - Fri:</strong> 10:00 AM - 10:00 PM</li>
+                <li><strong>Sat - Sun:</strong> 9:00 AM - 11:00 PM</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2024 Mom's Food. All rights reserved.
+    </div>
+</footer>
+
+<!-- Основной скрипт -->
+<script src="script.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Инициализация Bootstrap компонентов
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+
+
+
+        // Обработчик для иконки корзины
+        const cartIcon = document.getElementById('cartIcon');
+        if (cartIcon) {
+            cartIcon.addEventListener('click', function() {
+                if (typeof toggleCart === 'function') {
+                    toggleCart();
+                }
+            });
+        }
+
+        // Обработка контактной формы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !email || !message) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            // Показать уведомление об успехе
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+                max-width: 300px;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <strong style="margin-left: 10px;">Message Sent!</strong>
+                <p style="margin: 10px 0 0; font-size: 0.9rem;">Thank you, ${name}. We'll respond within 24 hours.</p>
+            `;
+            document.body.appendChild(notification);
+
+            // Сбросить форму
+            this.reset();
+
+            // Убрать уведомление через 5 секунд
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+
+            // В реальном проекте здесь будет отправка на сервер
+            console.log('Contact form submitted:', { name, email, message });
+        });
+
+        // Интерактивная карта при наведении
+        const mapPlaceholder = document.querySelector('.map-placeholder');
+        if (mapPlaceholder) {
+            mapPlaceholder.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.02)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+
+            mapPlaceholder.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+
+            mapPlaceholder.addEventListener('click', function() {
+                // В реальном проекте здесь будет открытие Google Maps
+                const coordinates = '43.238949,76.889709';
+                window.open(`https://www.google.com/maps?q=${coordinates}`, '_blank');
+            });
+        }
+
+        // Обновить счетчик корзины
+        updateCartCount();
+
+        // Анимация при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за карточками
+        document.querySelectorAll('.info-card').forEach(card => {
+            observer.observe(card);
+        });
+    });
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const cartBadge = document.querySelector('.cart-count');
+
+        if (cartBadge) {
+            cartBadge.textContent = totalItems;
+            cartBadge.style.display = totalItems > 0 ? 'block' : 'none';
+        }
+    }
+
+    document.getElementById('burgerBtn').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('show');
+});
+</script>
+</body>
+</html>

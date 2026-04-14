@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mom's Food - Our Menu</title>
+    <!-- Шрифты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <!-- Иконки -->
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #ffffff;
+            color: #222831;
+            line-height: 1.6;
+            padding-top: 76px; /* Отступ под фиксированным навбаром */
+        }
+
+        body.dark {
+            background-color: #121212;
+            color: #f0f0f0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Навигация */
+        .custom-navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: #222831;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand span {
+            color: #ffbe33;
+        }
+
+        .brand i {
+            color: #ffbe33;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: rgba(255, 190, 51, 0.15);
+            color: #ffbe33;
+        }
+
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            color: white;
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-icon span {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            background: #dc3545;
+            color: white;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            min-width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .burger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            border-radius: 2px;
+        }
+
+        /* Hero секция */
+        .menu-hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .menu-hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, transparent, #ffbe33, transparent);
+        }
+
+        .menu-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .menu-hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 768px) {
+            .menu-hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+
+        .menu-hero-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Поиск */
+        .menu-search-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 600px;
+            margin: 30px auto 0;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .menu-search-box {
+            position: relative;
+        }
+
+        .menu-search-box i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ffbe33;
+            font-size: 1.2rem;
+        }
+
+        .menu-search-box input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .menu-search-box input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .menu-search-box input:focus {
+            outline: none;
+            border-color: #ffbe33;
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(255, 190, 51, 0.3);
+        }
+
+        /* Категории */
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 40px 0;
+            padding: 0 20px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 12px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        body.dark .category-card {
+            background: #2d3748;
+            color: #e2e8f0;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: #ffbe33;
+        }
+
+        .category-card.active {
+            background: #ffbe33;
+            color: #222831;
+            border-color: #ffbe33;
+        }
+
+        body.dark .category-card.active {
+            background: #ffbe33;
+            color: #222831;
+        }
+
+        .category-card i {
+            font-size: 1.1rem;
+        }
+
+        /* Сетка меню */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+            padding: 0 20px;
+        }
+
+        @media (max-width: 768px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+            }
+        }
+
+        .menu-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            border: 1px solid #f0f0f0;
+        }
+
+        body.dark .menu-card {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-card-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .menu-card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 50px;
+            background: linear-gradient(to top, rgba(0,0,0,0.1), transparent);
+        }
+
+        .menu-card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-card:hover .menu-card-image img {
+            transform: scale(1.08);
+        }
+
+        .menu-card-content {
+            padding: 20px;
+        }
+
+        .menu-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #222831;
+        }
+
+        body.dark .menu-card-title {
+            color: #f0f0f0;
+        }
+
+        .menu-card-desc {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        body.dark .menu-card-desc {
+            color: #a0aec0;
+        }
+
+        .menu-card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .menu-card-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ffbe33;
+        }
+
+        .add-to-cart-menu {
+            background: linear-gradient(135deg, #ffbe33, #ffa500);
+            color: #222831;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .add-to-cart-menu:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(255, 190, 51, 0.4);
+        }
+
+        /* Блок с информацией */
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin: 60px 20px;
+            border: 1px solid #f0f0f0;
+        }
+
+        body.dark .info-card {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+
+        .info-card-content {
+            padding: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .info-card-content {
+                padding: 25px;
+            }
+        }
+
+        .info-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .info-item {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .info-icon {
+            font-size: 2.5rem;
+            color: #ffbe33;
+            flex-shrink: 0;
+        }
+
+        .info-text h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #222831;
+        }
+
+        body.dark .info-text h3 {
+            color: #f0f0f0;
+        }
+
+        .info-text p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        body.dark .info-text p {
+            color: #a0aec0;
+        }
+
+        /* Футер */
+        .footer {
+            background-color: #222831;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h3 {
+            font-family: 'Playfair Display', serif;
+            color: #ffbe33;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .footer-column h4 {
+            color: #ffbe33;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column ul li i {
+            color: #ffbe33;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        /* Кнопка "Наверх" */
+        .top-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #ffbe33;
+            color: #222831;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(255, 190, 51, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .top-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 190, 51, 0.4);
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+        }
+
+        /* Уведомления */
+        .notification {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            max-width: 300px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .burger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 76px;
+                left: 0;
+                width: 100%;
+                background: #222831;
+                flex-direction: column;
+                padding: 20px;
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: all 0.3s ease;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+
+            .nav-links.show {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .menu-hero-section {
+                padding: 80px 0 40px;
+            }
+
+            .menu-search-container {
+                padding: 20px;
+                margin: 20px 15px 0;
+            }
+
+            .category-card {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+
+            .info-item {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Навигация -->
+<nav class="custom-navbar">
+    <div class="nav-container">
+        <a class="brand" href="FrontProject1.html">
+            <i class="fas fa-utensils"></i>
+            Mom's <span>Food</span>
+        </a>
+
+        <button class="burger" id="burgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="FrontProject1.html">Home</a></li>
+            <li><a href="menuForProject.html" class="active">Menu</a></li>
+            <li><a href="commentsForProject.html">Reviews</a></li>
+            <li><a href="adressForProject.html">Visit Us</a></li>
+        </ul>
+
+        <div class="cart-icon" onclick="window.location.href='checkout.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartBadge">0</span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero секция меню -->
+<section class="menu-hero-section">
+    <div class="menu-hero-content">
+        <h1>Our Traditional Menu</h1>
+        <p>Discover authentic Kazakh and Central Asian dishes prepared with time-honored recipes passed down through generations.</p>
+
+        <div class="menu-search-container">
+            <div class="menu-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search" placeholder="Search for dishes..." class="menu-search-input">
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Основной контент -->
+<main class="container">
+    <!-- Категории -->
+    <div class="menu-categories">
+        <div class="category-card active" data-category="all">
+            <i class="fas fa-utensils"></i>
+            <span>All Dishes</span>
+        </div>
+        <div class="category-card" data-category="main">
+            <i class="fas fa-drumstick-bite"></i>
+            <span>Main Courses</span>
+        </div>
+        <div class="category-card" data-category="noodles">
+            <i class="fas fa-utensil-spoon"></i>
+            <span>Noodles</span>
+        </div>
+        <div class="category-card" data-category="grill">
+            <i class="fas fa-fire"></i>
+            <span>Grill</span>
+        </div>
+        <div class="category-card" data-category="dessert">
+            <i class="fas fa-ice-cream"></i>
+            <span>Desserts</span>
+        </div>
+        <div class="category-card" data-category="drinks">
+            <i class="fas fa-mug-hot"></i>
+            <span>Drinks</span>
+        </div>
+    </div>
+
+    <!-- Сетка меню -->
+    <div class="menu-grid" id="menuContainer">
+        <!-- Элементы меню будут загружены через JS -->
+    </div>
+
+    <!-- Информация о доставке -->
+    <div class="info-card">
+        <div class="info-card-content">
+            <div class="info-row">
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="info-text">
+                        <h3>Free Delivery</h3>
+                        <p>Orders over 5000 ₸ qualify for free delivery within Almaty. Order now and enjoy authentic food at home!</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="info-text">
+                        <h3>Ready in 30 Minutes</h3>
+                        <p>Most dishes are prepared fresh and ready within 30 minutes of ordering.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Футер -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-row">
+            <div class="footer-column">
+                <h3>Mom's Food</h3>
+                <p>Bringing authentic Kazakh home cooking to Almaty since 2010. Family recipes, warm hospitality.</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Prospect Abylai Khan 5, Almaty</li>
+                    <li><i class="fas fa-phone"></i> +7 (777) 123-4567</li>
+                    <li><i class="fas fa-envelope"></i> info@momsfood.kz</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Opening Hours</h4>
+                <ul>
+                    <li><strong>Mon - Fri:</strong> 10:00 AM - 10:00 PM</li>
+                    <li><strong>Sat - Sun:</strong> 9:00 AM - 11:00 PM</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            &copy; 2024 Mom's Food. All rights reserved.
+        </div>
+    </div>
+</footer>
+
+<!-- Кнопка "Наверх" -->
+<button id="topBtn" class="top-btn">
+    <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- Основной скрипт -->
+<script src="script.js"></script>
+
+<script>
+    const menuItems = [
+        {
+            name: "Beshbarmak",
+            description: "Traditional dish with handmade noodles, tender lamb, and aromatic onion sauce.",
+            price: 4290,
+            category: "main",
+            image: "https://media.istockphoto.com/id/1435246267/ru/%D1%84%D0%BE%D1%82%D0%BE/%D1%82%D1%80%D0%B0%D0%B4%D0%B8%D1%86%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B5-%D0%BA%D0%B0%D0%B7%D0%B0%D1%85%D1%81%D0%BA%D0%BE%D0%B5-%D0%B1%D0%BB%D1%8E%D0%B4%D0%BE-%D0%B1%D0%B5%D1%88%D0%B1%D0%B0%D1%80%D0%BC%D0%B0%D0%BA-%D0%B0%D1%80%D0%BE%D0%BC%D0%B0%D1%82%D0%BD%D0%BE%D0%B5-%D0%B6%D0%B0%D1%80%D0%BA%D0%BE%D0%B5-%D0%B8%D0%B7-%D0%B1%D0%B0%D1%80%D0%B0%D0%BD%D0%B8%D0%BD%D1%8B-%D0%B8-%D0%B3%D0%BE%D0%B2%D1%8F%D0%B4%D0%B8%D0%BD%D1%8B-%D1%81-%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B8%D0%BC.jpg?s=612x612&w=0&k=20&c=jNH11JDCAPAyLpsyZ5HYnzSipSAVOWTnddHTYKhDMjI="
+        },
+        {
+            name: "Manty",
+            description: "Steamed dumplings filled with seasoned meat and onions, served with sour cream.",
+            price: 3590,
+            category: "main",
+            image: "https://static.tildacdn.com/stor3335-3539-4637-a131-626265366434/80975865.jpg"
+        },
+        {
+            name: "Plov",
+            description: "Flavorful rice with carrots, lamb, and aromatic spices cooked in traditional kazan.",
+            price: 3890,
+            category: "main",
+            image: "https://e3.edimdoma.ru/data/posts/0002/1835/21835-ed4_big_wide.jpg?1759255324"
+        },
+        {
+            name: "Lagman",
+            description: "Hand-pulled noodles with vegetables and beef in rich, aromatic broth.",
+            price: 3290,
+            category: "noodles",
+            image: "https://cdn.profile.ru/wp-content/uploads/2022/02/Lagman.jpg"
+        },
+        {
+            name: "Shashlik",
+            description: "Marinated lamb skewers grilled over charcoal, served with fresh vegetables.",
+            price: 2990,
+            category: "grill",
+            image: "https://s.yimg.com/ny/api/res/1.2/M21YlZZ.vpmT2e6tEJom7Q--/YXBwaWQ9aGlnaGxhbmRlcjt3PTEyMDA7aD02NzU7Y2Y9d2VicA--/https://media.zenfs.com/en/the_takeout_667/61945d160a7dc59203d1dfe91522f6aa"
+        },
+        {
+            name: "Baursaki",
+            description: "Traditional Kazakh fried dough balls, perfect with tea or as dessert.",
+            price: 990,
+            category: "dessert",
+            image: "https://i.ytimg.com/vi/_UGjsSqAAtQ/maxresdefault.jpg"
+        },
+        {
+            name: "Cheesecake",
+            description: "Homemade cheesecake with berry sauce and powdered sugar.",
+            price: 1490,
+            category: "dessert",
+            image: "https://images.unsplash.com/photo-1578775887804-699de7086ff9?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80"
+        },
+        {
+            name: "Traditional Tea Set",
+            description: "Authentic Kazakh tea served with milk, baursaki, and sweets.",
+            price: 1790,
+            category: "drinks",
+            image: "https://inbusiness.kz/uploads/2022-4/gX41C831.jpg"
+        }
+    ];
+
+    function renderMenu(items) {
+        const container = document.getElementById('menuContainer');
+        if (!container) return;
+
+        if (items.length === 0) {
+            container.innerHTML = `
+                <div class="no-results" style="grid-column: 1/-1; text-align: center; padding: 40px 20px;">
+                    <div style="font-size: 4rem; color: #ddd; margin-bottom: 20px;">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px; color: #666;">No dishes found</h3>
+                    <p style="color: #888;">Try a different search term or category</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = items.map(item => `
+            <div class="menu-card" data-category="${item.category}">
+                <div class="menu-card-image">
+                    <img src="${item.image}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1578474846511-04ba529f0b88?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
+                </div>
+                <div class="menu-card-content">
+                    <h3 class="menu-card-title">${item.name}</h3>
+                    <p class="menu-card-desc">${item.description}</p>
+                    <div class="menu-card-footer">
+                        <div class="menu-card-price">${item.price} ₸</div>
+                        <button class="add-to-cart-menu"
+                                data-name="${item.name}"
+                                data-price="${item.price}"
+                                data-image="${item.image}">
+                            <i class="fas fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function addToCart(name, price, image) {
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existingItemIndex = cart.findIndex(item => item.name === name);
+
+        if (existingItemIndex !== -1) {
+            cart[existingItemIndex].quantity += 1;
+        } else {
+            cart.push({
+                name: name,
+                price: price,
+                image: image,
+                quantity: 1
+            });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartCount();
+        showNotification(`${name} added to cart!`);
+    }
+
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'notification';
+        notification.innerHTML = `
+            <i class="fas fa-check-circle"></i>
+            <strong style="margin-left: 10px;">${message}</strong>
+        `;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 3000);
+    }
+
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const cartBadge = document.getElementById('cartBadge');
+
+        if (cartBadge) {
+            cartBadge.textContent = totalItems;
+            cartBadge.style.display = totalItems > 0 ? 'block' : 'none';
+        }
+    }
+
+    function highlightActiveNavLink() {
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Инициализация
+        highlightActiveNavLink();
+        renderMenu(menuItems);
+        updateCartCount();
+
+        // Бургер меню
+        document.getElementById('burgerBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('show');
+        });
+
+        // Добавление в корзину
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.add-to-cart-menu')) {
+                const button = e.target.closest('.add-to-cart-menu');
+                const name = button.getAttribute('data-name');
+                const price = parseInt(button.getAttribute('data-price'));
+                const image = button.getAttribute('data-image');
+
+                addToCart(name, price, image);
+
+                // Анимация кнопки
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Added!';
+                button.style.background = 'linear-gradient(135deg, #28a745, #20c997)';
+
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.style.background = '';
+                }, 1500);
+            }
+        });
+
+        // Поиск
+        const searchInput = document.getElementById('search');
+        if (searchInput) {
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                const filtered = menuItems.filter(item =>
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.description.toLowerCase().includes(searchTerm) ||
+                    item.category.toLowerCase().includes(searchTerm)
+                );
+                renderMenu(filtered);
+            });
+        }
+
+        // Категории
+        const categoryCards = document.querySelectorAll('.category-card');
+        categoryCards.forEach(card => {
+            card.addEventListener('click', function() {
+                categoryCards.forEach(c => c.classList.remove('active'));
+                this.classList.add('active');
+
+                const category = this.getAttribute('data-category');
+                if (category === 'all') {
+                    renderMenu(menuItems);
+                } else {
+                    const filtered = menuItems.filter(item => item.category === category);
+                    renderMenu(filtered);
+                }
+            });
+        });
+
+        // Кнопка "Наверх"
+        const topBtn = document.getElementById('topBtn');
+        if (topBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) {
+                    topBtn.style.display = 'flex';
+                } else {
+                    topBtn.style.display = 'none';
+                }
+            });
+
+            topBtn.onclick = () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            };
+        }
+
+        // Анимация при скролле
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fade-in');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.menu-card, .info-card').forEach(el => {
+            observer.observe(el);
+        });
+    });
+</script>
+</body>
+</html>

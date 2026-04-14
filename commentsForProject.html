@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mom's Food - Customer Reviews</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Основные стили -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Hero секция для отзывов */
+        .reviews-hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 60px;
+            margin-top: 76px;
+            text-align: center;
+            color: white;
+        }
+
+        .reviews-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .reviews-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .reviews-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffbe33;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Стили для навигации */
+        .nav-links a.active {
+            color: #ffbe33 !important;
+            background-color: rgba(255, 190, 51, 0.15) !important;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        /* Карточки отзывов */
+        .review-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            height: 100%;
+        }
+
+        body.dark .review-card {
+            background: #2d3748;
+            border-color: #4a5568;
+        }
+
+        .review-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffbe33, #ffa500);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .review-author h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            color: #222831;
+        }
+
+        body.dark .review-author h4 {
+            color: #f0f0f0;
+        }
+
+        .review-date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        body.dark .review-date {
+            color: #a0aec0;
+        }
+
+        .review-rating {
+            margin: 10px 0;
+            color: #ffbe33;
+            font-size: 1.2rem;
+        }
+
+        .review-text {
+            color: #555;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+
+        body.dark .review-text {
+            color: #cbd5e0;
+        }
+
+        .review-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        body.dark .review-actions {
+            border-top: 1px solid #4a5568;
+        }
+
+        .review-action-btn {
+            background: none;
+            border: none;
+            color: #888;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .review-action-btn:hover {
+            color: #ffbe33;
+        }
+
+        .review-action-btn.liked {
+            color: #ff4757;
+        }
+
+        /* Форма отзыва */
+        .review-form-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark .review-form-card {
+            background: #2d3748;
+        }
+
+        .review-form-card h2 {
+            color: #222831;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        body.dark .review-form-card h2 {
+            color: #f0f0f0;
+        }
+
+        .rating-selector {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .rating-star {
+            font-size: 2rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .rating-star:hover,
+        .rating-star.active {
+            color: #ffbe33;
+            transform: scale(1.2);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #222831;
+        }
+
+        body.dark .form-group label {
+            color: #f0f0f0;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        body.dark .form-control {
+            background: #4a5568;
+            border-color: #4a5568;
+            color: #f0f0f0;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #ffbe33;
+            box-shadow: 0 0 0 3px rgba(255, 190, 51, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #ffbe33, #ffa500);
+            color: #222831;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 30px auto 0;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(255, 190, 51, 0.3);
+        }
+
+        /* Стили для темной темы */
+        body.dark .card {
+            background-color: #2d3748;
+            color: #e2e8f0;
+        }
+
+        body.dark .navbar {
+            background-color: #222831 !important;
+        }
+
+        body.dark .footer {
+            background-color: #222831;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .reviews-hero {
+                padding: 100px 0 40px;
+                margin-top: 66px;
+            }
+
+            .reviews-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .reviews-stats {
+                gap: 20px;
+            }
+
+            .review-form-card {
+                padding: 25px;
+            }
+        }
+
+        .footer {
+            background-color: #222831;
+            color: rgba(255,255,255,0.8);
+            padding: 40px 20px;
+            font-family: 'Open Sans', sans-serif;
+        }
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-column {
+            flex: 1 1 250px;
+            margin: 10px;
+        }
+        .footer-column h3, .footer-column h4 {
+            color: #ffbe33;
+            margin-bottom: 15px;
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .footer-column ul li .icon {
+            margin-right: 10px;
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.6);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+            .footer-column {
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Навигация -->
+<nav class="custom-navbar">
+    <div class="nav-container">
+        <a class="brand" href="FrontProject1.html">
+            <i class="fas fa-utensils"></i>
+            Mom's <span>Food</span>
+        </a>
+
+        <button class="burger" id="burgerBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="FrontProject1.html">Home</a></li>
+            <li><a href="menuForProject.html">Menu</a></li>
+            <li><a href="commentsForProject.html" class="active">Reviews</a></li>
+            <li><a href="adressForProject.html">Visit Us</a></li>
+        </ul>
+
+        <div class="cart-icon" onclick="window.location.href='checkout.html'">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartBadge">0</span>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero секция отзывов -->
+<section class="reviews-hero">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 text-center animate-fade-in">
+                <h1 class="display-4 fw-bold mb-4">Customer Reviews</h1>
+                <p class="lead mb-5">Read what our customers say about their experience at Mom's Food. Share your own story too!</p>
+
+                <div class="reviews-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">4.8</span>
+                        <span class="stat-label">Average Rating</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">500+</span>
+                        <span class="stat-label">Happy Customers</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Would Return</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Основной контент -->
+<main class="py-5">
+    <div class="container">
+        <!-- Форма добавления отзыва -->
+        <div class="review-form-card animate-fade-in">
+            <h2>Share Your Experience</h2>
+
+            <div class="rating-selector" id="ratingSelector">
+                <i class="fas fa-star rating-star" data-rating="1"></i>
+                <i class="fas fa-star rating-star" data-rating="2"></i>
+                <i class="fas fa-star rating-star" data-rating="3"></i>
+                <i class="fas fa-star rating-star" data-rating="4"></i>
+                <i class="fas fa-star rating-star" data-rating="5"></i>
+            </div>
+
+            <form id="reviewForm">
+                <div class="form-group">
+                    <label for="reviewName">Your Name *</label>
+                    <input type="text" id="reviewName" class="form-control" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewEmail">Email Address</label>
+                    <input type="email" id="reviewEmail" class="form-control" placeholder="Enter your email (optional)">
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewComment">Your Review *</label>
+                    <textarea id="reviewComment" class="form-control" placeholder="Tell us about your experience..." required></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Review
+                </button>
+            </form>
+        </div>
+
+        <!-- Отзывы пользователей -->
+        <h2 class="text-center mb-5 fw-bold" style="color: #222831; margin-top: 60px;">Recent Reviews</h2>
+
+        <div class="row g-4" id="reviewsContainer">
+            <!-- Отзывы будут загружены через JS -->
+        </div>
+    </div>
+</main>
+
+<!-- Футер (как в главной) -->
+<footer class="footer">
+    <div class="footer-container">
+        <div class="footer-column">
+            <h3>Mom's Food</h3>
+            <p>Bringing authentic Kazakh home cooking to Almaty since 2010. Family recipes, warm hospitality.</p>
+        </div>
+
+        <div class="footer-column">
+            <h4>Contact Us</h4>
+            <ul>
+                <li><span class="icon">📍</span> Prospect Abylai Khan 5, Almaty</li>
+                <li><span class="icon">📞</span> +7 (777) 123-4567</li>
+                <li><span class="icon">✉️</span> info@momsfood.kz</li>
+            </ul>
+        </div>
+
+        <div class="footer-column">
+            <h4>Opening Hours</h4>
+            <ul>
+                <li><strong>Mon - Fri:</strong> 10:00 AM - 10:00 PM</li>
+                <li><strong>Sat - Sun:</strong> 9:00 AM - 11:00 PM</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        &copy; 2024 Mom's Food. All rights reserved.
+    </div>
+</footer>
+
+<!-- Основной скрипт -->
+<script src="script.js"></script>
+
+<script>
+    // Предзагруженные отзывы
+    const sampleReviews = [
+        {
+            name: "Aliya K.",
+            rating: 5,
+            comment: "Delicious food and cozy atmosphere! The Beshbarmak tastes just like my grandmother used to make. Highly recommended!",
+            date: "March 15, 2024",
+            likes: 28,
+            isLiked: false
+        },
+        {
+            name: "Yerlan S.",
+            rating: 5,
+            comment: "Staff is very friendly and the menu has a lot of authentic options. The manty were perfect - juicy and flavorful!",
+            date: "March 10, 2024",
+            likes: 22,
+            isLiked: false
+        },
+        {
+            name: "Madina T.",
+            rating: 4,
+            comment: "The traditional tea ceremony was authentic and charming. Loved the desserts, especially the baursaki with tea!",
+            date: "March 8, 2024",
+            likes: 19,
+            isLiked: false
+        },
+        {
+            name: "Arman Z.",
+            rating: 5,
+            comment: "Best Kazakh restaurant in Almaty! The plov is cooked perfectly and the portions are generous. Will definitely return!",
+            date: "March 5, 2024",
+            likes: 31,
+            isLiked: false
+        },
+        {
+            name: "Aigerim N.",
+            rating: 5,
+            comment: "Amazing experience! The shashlik was grilled to perfection. Family-friendly atmosphere and authentic decorations.",
+            date: "March 3, 2024",
+            likes: 25,
+            isLiked: false
+        },
+        {
+            name: "Daniyar M.",
+            rating: 4,
+            comment: "Great place for traditional food. The lagman soup was rich and flavorful. Service was quick and professional.",
+            date: "February 28, 2024",
+            likes: 17,
+            isLiked: false
+        }
+    ];
+
+    let userReviews = JSON.parse(localStorage.getItem('momFoodReviews')) || [];
+    let selectedRating = 0;
+
+    // Отобразить отзывы
+    function renderReviews() {
+        const container = document.getElementById('reviewsContainer');
+        const allReviews = [...sampleReviews, ...userReviews];
+
+        container.innerHTML = allReviews.map((review, index) => {
+            // Создаем звездочки для рейтинга
+            let starsHtml = '';
+            for (let i = 1; i <= 5; i++) {
+                if (i <= review.rating) {
+                    starsHtml += '<i class="fas fa-star" style="color: #ffbe33;"></i>';
+                } else {
+                    starsHtml += '<i class="far fa-star" style="color: #ddd;"></i>';
+                }
+            }
+
+            const initials = review.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+            return `
+                <div class="col-md-6 col-lg-4">
+                    <div class="review-card" data-index="${index}">
+                        <div class="review-header">
+                            <div class="review-avatar">${initials}</div>
+                            <div class="review-author">
+                                <h4 class="fw-bold mb-0">${review.name}</h4>
+                                <div class="review-date">${review.date}</div>
+                            </div>
+                        </div>
+
+                        <div class="review-rating" title="${review.rating} out of 5 stars">
+                            ${starsHtml}
+                        </div>
+
+                        <div class="review-text">
+                            "${review.comment}"
+                        </div>
+
+                        <div class="review-actions">
+                            <button class="review-action-btn like-btn ${review.isLiked ? 'liked' : ''}"
+                                    onclick="toggleLike(${index})">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span class="like-count">${review.likes}</span> Likes
+                            </button>
+                            <button class="review-action-btn" onclick="shareReview(${index})">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // Переключение лайка
+    function toggleLike(index) {
+        const allReviews = [...sampleReviews, ...userReviews];
+        if (index < sampleReviews.length) {
+            const review = sampleReviews[index];
+            review.isLiked = !review.isLiked;
+            review.likes += review.isLiked ? 1 : -1;
+        } else {
+            const review = userReviews[index - sampleReviews.length];
+            review.isLiked = !review.isLiked;
+            review.likes += review.isLiked ? 1 : -1;
+            localStorage.setItem('momFoodReviews', JSON.stringify(userReviews));
+        }
+        renderReviews();
+    }
+
+    // Поделиться отзывом
+    function shareReview(index) {
+        const allReviews = [...sampleReviews, ...userReviews];
+        const review = allReviews[index];
+        const shareText = `Check out this review of Mom's Food: "${review.comment.substring(0, 100)}..."`;
+
+        if (navigator.share) {
+            navigator.share({
+                title: 'Mom\'s Food Review',
+                text: shareText,
+                url: window.location.href
+            });
+        } else {
+            navigator.clipboard.writeText(shareText);
+            alert('Review text copied to clipboard!');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Выбор рейтинга звездами в форме
+        const stars = document.querySelectorAll('.rating-star');
+        stars.forEach(star => {
+            star.addEventListener('click', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                selectedRating = rating;
+
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.classList.add('active');
+                    } else {
+                        s.classList.remove('active');
+                    }
+                });
+            });
+
+            star.addEventListener('mouseover', function() {
+                const rating = parseInt(this.getAttribute('data-rating'));
+                stars.forEach((s, i) => {
+                    if (i < rating) {
+                        s.style.color = '#ffbe33';
+                    }
+                });
+            });
+
+            star.addEventListener('mouseout', function() {
+                stars.forEach((s, i) => {
+                    if (!s.classList.contains('active')) {
+                        s.style.color = '#ddd';
+                    }
+                });
+            });
+        });
+
+        // Обработка формы отзыва
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('reviewName').value.trim();
+            const comment = document.getElementById('reviewComment').value.trim();
+
+            if (!name || !comment) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (selectedRating === 0) {
+                alert('Please select a rating.');
+                return;
+            }
+
+            const newReview = {
+                name: name,
+                rating: selectedRating,
+                comment: comment,
+                date: new Date().toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                }),
+                likes: 0,
+                isLiked: false
+            };
+
+            userReviews.unshift(newReview);
+            localStorage.setItem('momFoodReviews', JSON.stringify(userReviews));
+
+            // Показать уведомление
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: #28a745;
+                color: white;
+                padding: 15px 25px;
+                border-radius: 8px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 9999;
+                animation: slideIn 0.3s ease;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-check-circle"></i>
+                <strong style="margin-left: 10px;">Thank you for your review!</strong>
+                <p style="margin: 10px 0 0; font-size: 0.9rem;">Your feedback is important to us.</p>
+            `;
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+
+            // Сбросить форму
+            this.reset();
+            selectedRating = 0;
+            stars.forEach(s => s.classList.remove('active'));
+            stars.forEach(s => s.style.color = '#ddd');
+
+            // Обновить отзывы
+            renderReviews();
+        });
+
+        // Первоначальная отрисовка
+        renderReviews();
+
+        // Обновить счетчик корзины
+        updateCartCount();
+
+        // Бургер меню для мобильных
+        document.getElementById('burgerBtn').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('show');
+        });
+
+        // Автоматически выделяем активную страницу в навигации
+        highlightActiveNavLink();
+    });
+
+    // Функция для обновления счетчика корзины
+    function updateCartCount() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const cartBadge = document.getElementById('cartBadge');
+
+        if (cartBadge) {
+            cartBadge.textContent = totalItems;
+            cartBadge.style.display = totalItems > 0 ? 'inline' : 'none';
+        }
+    }
+
+    // Функция для выделения активной страницы
+    function highlightActiveNavLink() {
+        const currentPage = window.location.pathname.split("/").pop();
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+</script>
+</body>
+</html>
